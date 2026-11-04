@@ -44,11 +44,11 @@ Entered PhD program at the [Group of Applied Physics](https://web.archive.org/we
 Became sysadmin of all UNIX research workstations (DEC-Alpha, Sun Ultra). Introduced Linux as a cheaper and viable (able to run specialized software tools) alternative to commercial UNIX workstations (saved 15K CHF of public money allocated for my workstation). Discovered Python (v1.4) as a much better alternative to Perl and Shell for writing "glue" code (aka scripts).
 <br />
 <br />
-In 1999, I managed to save a couple of weeks of MRI patient data that wasn't backed up (time before [PACS](https://en.wikipedia.org/wiki/Picture_archiving_and_communication_system)). The primary hard drive on the MRI console workstation has failed. I took the disk out, put into my Linux box, compiled a SCSI driver, mounted the drive and run `fsck`. Full data recovery.
+In 1999, I managed to save a couple of weeks of MRI patient data that wasn't backed up (time before [PACS](https://en.wikipedia.org/wiki/Picture_archiving_and_communication_system)). The primary hard drive on the MRI console workstation had failed. I took the disk out, put into my Linux box, compiled a SCSI driver, mounted the drive and run `fsck`. Full data recovery.
 
 - **2003:** Defended *PhD thesis*: "Epileptic Focus Localization Using EEG-triggered Functional MRI". Continued work at the Dpt. of Radiology at HUG as a postdoctoral fellow. ([thesis](assets/iz_th3441.pdf))  
 <br />
-During my PhD and later, I estimate that 60 to 70% of my time was spent on writing software; IDL for custom [image processing](https://github.com/vanzaj/mri_idl), Matlab (because [SPM](https://www.fil.ion.ucl.ac.uk/spm/), C for new MRI pulse sequences, Bash/Perl/Python for scripting. I've also built and administered a 3TB file server to store all our research data (RAID-0 with hot-swapable IDE discs using experimental [3ware controller](https://lnxg.ca/?Hardware___Debian_Linux_with_a_3ware_Escalade_8506)) saving ~30kCHF of public money.
+During my PhD and later, I estimate that 60 to 70% of my time was spent on writing software; IDL for custom [image processing](https://github.com/vanzaj/mri_idl), Matlab (because [SPM](https://www.fil.ion.ucl.ac.uk/spm/)), C for new MRI pulse sequences, Bash/Perl/Python for scripting. I've also built and administered a 3TB file server to store all our research data (RAID-0 with hot-swapable IDE discs using experimental [3ware controller](https://lnxg.ca/?Hardware___Debian_Linux_with_a_3ware_Escalade_8506)) saving ~30kCHF of public money.
 <br />
 <br />
 After my PhD defense, I continued as a postdoctoral fellow at HUG. My research focus shifted from clinical fMRI (presurgical evaluation for epilepsy and cancer patients) to fMRI activity localization (trying to improve [Talairach/MNI coordinates](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Xq7f6loAAAAJ&citation_for_view=Xq7f6loAAAAJ:IjCSPb-OGe4C)). This work ended up on the cover image of [NeuroImage](https://www.sciencedirect.com/journal/neuroimage/vol/24/issue/2).
@@ -66,7 +66,7 @@ Our small (4 pax) research group did some amazing work on [ASL](https://onlineli
 
 - **2014:** Joined [Overseas Family School](https://ofs.edu.sg/) as education and technology research analyst.
 
-- **2016:** Joined [Odd-e](https://odd-e.com). Started learning technical coaching (TDD/BDD, pair/mob programming, continuous integration,..). Joined the development team working on the [LeSS site](https://less.works).
+- **2016:** Joined [Odd-e](https://odd-e.com). Started learning technical coaching (TDD/BDD, pair/mob programming, continuous integration,...). Joined the development team working on the [LeSS site](https://less.works).
 
 - **2019:** Full time embedded developer/technical coach/scrum master at Credit Suisse Singapore.
   <br />
