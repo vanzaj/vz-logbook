@@ -8,6 +8,15 @@
     ]
   },
   {
+    "listing": "/notes/edu/index.html",
+    "items": [
+      "/notes/edu/med-edu-sg.html",
+      "/notes/edu/effective-learning-kaufman.html",
+      "/notes/edu/cognitive-load.html",
+      "/notes/edu/programming-scientists.html"
+    ]
+  },
+  {
     "listing": "/notes/bots/index.html",
     "items": [
       "/notes/bots/llm_and_code_quality.html",
@@ -18,15 +27,6 @@
       "/notes/bots/pair_programmers.html",
       "/notes/bots/wd-40.html",
       "/notes/bots/top_toxic_performers.html"
-    ]
-  },
-  {
-    "listing": "/notes/edu/index.html",
-    "items": [
-      "/notes/edu/med-edu-sg.html",
-      "/notes/edu/effective-learning-kaufman.html",
-      "/notes/edu/cognitive-load.html",
-      "/notes/edu/programming-scientists.html"
     ]
   },
   {
@@ -46,6 +46,7 @@
       "/notes/books/metz-99bottles.html",
       "/notes/books/yunkaporta_sand-talk_2019.html",
       "/notes/books/schneier-a-hackers-mind_2023.html",
+      "/notes/books/myers_essential-tdd.html",
       "/notes/books/mallaby_the-infinity-machine_2026.html"
     ]
   },

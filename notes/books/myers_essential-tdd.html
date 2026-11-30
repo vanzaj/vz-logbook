@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Rob Myers">
+
+<title>Essential Test-Driven Development – VZ’s LogBook</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-b8d50c13aced503249dd8b2ec12938d4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../custom.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">VZ’s LogBook</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">ABOUT</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../talks/"> 
+<span class="menu-text">TALKS</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-notes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">NOTES</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-notes">    
+        <li>
+    <a class="dropdown-item" href="../../notes/books/">
+ <span class="dropdown-text">Books</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../notes/bots/">
+ <span class="dropdown-text">Bots</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../notes/edu/">
+ <span class="dropdown-text">Education</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../notes/pub/">
+ <span class="dropdown-text">Published</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../notes/tech/">
+ <span class="dropdown-text">Tech</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-github" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-github" role="img">
+</i> 
+ <span class="menu-text"></span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-github">    
+        <li>
+    <a class="dropdown-item" href="https://github.com/vanzaj/vz-logbook.git">
+ <span class="dropdown-text">Source Code</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#unit-of-behavior" id="toc-unit-of-behavior" class="nav-link active" data-scroll-target="#unit-of-behavior">Unit of behavior</a></li>
+  <li><a href="#behavioral-boundaries" id="toc-behavioral-boundaries" class="nav-link" data-scroll-target="#behavioral-boundaries">Behavioral boundaries</a></li>
+  <li><a href="#tdd-vs-bdd" id="toc-tdd-vs-bdd" class="nav-link" data-scroll-target="#tdd-vs-bdd">TDD vs BDD</a></li>
+  <li><a href="#tdd-and-llms" id="toc-tdd-and-llms" class="nav-link" data-scroll-target="#tdd-and-llms">TDD and LLMs</a></li>
+  <li><a href="#basic-moves" id="toc-basic-moves" class="nav-link" data-scroll-target="#basic-moves">Basic moves</a></li>
+  <li><a href="#thinking-in-tests" id="toc-thinking-in-tests" class="nav-link" data-scroll-target="#thinking-in-tests">Thinking in tests</a></li>
+  <li><a href="#three-basic-techniques" id="toc-three-basic-techniques" class="nav-link" data-scroll-target="#three-basic-techniques">Three Basic Techniques</a></li>
+  <li><a href="#exceptional-behaviours" id="toc-exceptional-behaviours" class="nav-link" data-scroll-target="#exceptional-behaviours">Exceptional Behaviours</a></li>
+  <li><a href="#sustaining-a-test-driven-practice" id="toc-sustaining-a-test-driven-practice" class="nav-link" data-scroll-target="#sustaining-a-test-driven-practice">Sustaining a Test-Driven Practice</a></li>
+  <li><a href="#test-code-smells" id="toc-test-code-smells" class="nav-link" data-scroll-target="#test-code-smells">Test code smells</a></li>
+  <li><a href="#test-doubles" id="toc-test-doubles" class="nav-link" data-scroll-target="#test-doubles">Test Doubles</a></li>
+  <li><a href="#testing-legacy-code" id="toc-testing-legacy-code" class="nav-link" data-scroll-target="#testing-legacy-code">Testing Legacy Code</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Essential Test-Driven Development</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">programming</div>
+    <div class="quarto-category">tdd</div>
+    <div class="quarto-category">refactoring</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Rob Myers </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">Feb 5, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>TDD = test-first + refactoring (original XP practices).</p>
+<p>A good engineering specification is clear, readable, and easily understood by both current and future developers.</p>
+<p>Essentialism: Necessary, nothing extra. “Less, but better” –Dieter Rams</p>
+<p>Emergence: “… a process whereby larger entities, patterns, and regularities arise through interactions among smaller or simpler entities that themselves do not exhibit such properties.” – Wikipedia</p>
+<p>People naturally talk about software behaviors using examples. By capturing that example in a small bit of automated, <em>executable specification</em> (a test), the team can be sure of the following: - The example doesn’t get lost in translation later. - Once complete, the implementation works correctly. - The behavior captured by that example is never mistakenly broken during the entire life of the product.</p>
+<section id="unit-of-behavior" class="level2">
+<h2 class="anchored" data-anchor-id="unit-of-behavior">Unit of behavior</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># example 1</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>box <span class="op">=</span> Box()</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>box.add(<span class="st">"red pen"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> box.has(<span class="st">"red pen"</span>) <span class="kw">is</span> <span class="va">True</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># example 2</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>box <span class="op">=</span> Box()</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>box.add(<span class="st">"red pen"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> box.has(<span class="st">"blue pen"</span>) <span class="kw">is</span> <span class="va">False</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Testing behavior usually involves calls to mulitple methods.</p>
+</section>
+<section id="behavioral-boundaries" class="level2">
+<h2 class="anchored" data-anchor-id="behavioral-boundaries">Behavioral boundaries</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>dial <span class="op">=</span> Dial(<span class="st">"volume"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>indicator <span class="op">=</span> Indicator(<span class="st">"volume"</span>, listenTo<span class="op">=</span>dial)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>dial.setTo(<span class="dv">5</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> indicator.level() <span class="op">==</span> <span class="dv">50</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>boundaries (-1, 0), (10, 11)? what about (0,1)? example indicator’s light</p>
+<p>When TDD is used diligently, every software defect is either a missing test or a vaguely specified test (potential misunderstanding and/or safety net gap).</p>
+</section>
+<section id="tdd-vs-bdd" class="level2">
+<h2 class="anchored" data-anchor-id="tdd-vs-bdd">TDD vs BDD</h2>
+<p>BDD builds upon TDD, but BDD differs from TDD in the following ways: - The tests are “business-facing” (i.e focus on product specification) while TDD is often a runnable engineering specification. Results from collaboration btw business and engineers. - TDD is included as a practice within the BDD cycle (i.e.&nbsp;it’s not TDD or BDD).</p>
+</section>
+<section id="tdd-and-llms" class="level2">
+<h2 class="anchored" data-anchor-id="tdd-and-llms">TDD and LLMs</h2>
+<p>Would you trust vibe coded code for financial, medical, or safety applications?</p>
+<p>Computers can’t read our minds, and they don’t do well with ambiguous instructions.</p>
+<p>The real power of TDD comes from thinking about what the software needs to do and coming up with examples to represent that behavior.</p>
+</section>
+<section id="basic-moves" class="level2">
+<h2 class="anchored" data-anchor-id="basic-moves">Basic moves</h2>
+<p>Test-Driven Development (TDD) is, in many ways, a cooperative game that you play with the computer.</p>
+<p>(TDD diagram with more details)</p>
+</section>
+<section id="thinking-in-tests" class="level2">
+<h2 class="anchored" data-anchor-id="thinking-in-tests">Thinking in tests</h2>
+<p>Given that the word “test” carries some cultural baggage, you might want to think of each test as being an example, specification, or scenario. Besides, it isn’t really a test until it passes for the first time. From then on, that test checks whether the behavior you’ve developed remains intact indefinitely.</p>
+<p>Given/When/Then == Arrange/Act/Assert, but GWT is a clearer language</p>
+<p>To write a test, you must know what the outcomes should be. Consider writing “then” part first.</p>
+<p>Writing the test guides your design of the object’s interface from the perspective of code that calls your code.</p>
+</section>
+<section id="three-basic-techniques" class="level2">
+<h2 class="anchored" data-anchor-id="three-basic-techniques">Three Basic Techniques</h2>
+<ol type="1">
+<li>Fake it till you make it: use the simplest implementation to pass the test (ex hard coded constants)</li>
+<li>Triangulation: writing another test related to the same behavior as the previous test.</li>
+<li>Obvious implementation: the simplest implementation that is sufficient to pass the failing test without faking anything.</li>
+</ol>
+<p>Baby steps: all big software changes are really made up of many very small changes.</p>
+<p>Fail cleanly / Fail for the right reason.</p>
+<p>Always run all tests, rather than just the new one.</p>
+<p>Code smell: A common pattern visible in the structure of your code that indicates the internal design needs to be improved.</p>
+<p>A unit test must not have assertions separated by more behavioral code. In other words, a test should not have more than one <em>when</em> step.</p>
+</section>
+<section id="exceptional-behaviours" class="level2">
+<h2 class="anchored" data-anchor-id="exceptional-behaviours">Exceptional Behaviours</h2>
+<p>Throwing/raising an exception/error creates an alternative return path, i.e.&nbsp;a special behavior (indended for developer or devops person). As such it should be tested, along with a meaningful error message.</p>
+</section>
+<section id="sustaining-a-test-driven-practice" class="level2">
+<h2 class="anchored" data-anchor-id="sustaining-a-test-driven-practice">Sustaining a Test-Driven Practice</h2>
+<p>A truly test-driven team is more focused on the “what” and less focused on the “how.”</p>
+<p>Test code needs to be maintained with at least as much diligence as the implementation code. No amount of automated testing can replace Exploratory testing by a professional tester.</p>
+<p>Attributes of good unit tests: - Fast (&lt; 60 sec) - Clear (excruciatingly obvious: code that is so clear that its purpose and behavior are unambiguous) - Concise/Focused (each unit test should be as brief as reasonably possible and should test only 1 behavior) - Independent (each test must be able to run individually and independently of other tests) - Repeatable (a test must give the same result every time it runs regardles of time of the day, previous tests, test environment, etc)</p>
+<p>Where to Start We naturally think in examples Just enough upfront design: CRC cards (class/concept, responsibilities, collaborators)</p>
+<pre class="text"><code>    +--------------------------------+
+    |              Class             |
+    | Responsibility |  Collaborator |
+    +--------------------------------+
+</code></pre>
+<p>CRC cards are neither code nor documentation. Each CRC session should start with a set of fresh blank cards.</p>
+<p>Test behavior, not implementation</p>
+<p>Test behavior, not data structures (example Battleship game, 10x10 board, test that a newly created board has a width and height of 10 is a data structure test)</p>
+<p>Test only what is known. What you test separately, you can change independently. Aka if you have good unit test coverage, you don’t need to debug your code.</p>
+<p><strong>Zombies</strong>: Zero, One, Many, Boundaries, Interface, Exceptional conditions, Simple (scenarios and solutions, reminder to take baby steps)</p>
+<p>At any point the code does (behavior) one of three things: 1. Answers a query by returning a value (easiest to test) 2. Alters the state of an object 3. Delegates to another object or function (hardest to test)</p>
+<p>On a good TDD project, the ratio of test code to implementation code is 2-3 more LOC of test code.</p>
+<p>Good tests and good code look very different, and their <em>code smells</em> are different too.</p>
+</section>
+<section id="test-code-smells" class="level2">
+<h2 class="anchored" data-anchor-id="test-code-smells">Test code smells</h2>
+<ul>
+<li>Unhelpful Test Name (what makes this test unique?)</li>
+<li>Unhelpful Instance Names (result, actual, expected, want, got are smelly; use domain language)</li>
+<li>Copy/Paste/Modify (prefer writing tests “from scratch”)</li>
+<li>Duplicate “Given” (extract to “Before Each”)</li>
+<li>Excessive “Given” (are you trying do test too much? consider “Builder pattern”)</li>
+<li>Rejected “Given” (resetting/modifying “Before each”)</li>
+<li>Forced Return Value (mixing query and command, success/fail status. NB: old tradition of returning “success” in cli commands. Try renaming the test as “do_something_and_return_something_or_return_something_else)</li>
+<li>Coupled assertions (related behaviors?)</li>
+<li>Extended narrative (given-when-then-when-then-when-then…, multiple scenarios)</li>
+<li>Unrelated assertions</li>
+<li>Unfailing assertion (testing constructor?)</li>
+<li>Redundant assertion</li>
+<li>Repeated assertions (almost duplicates)</li>
+<li>Branching code (if or loop in the test, testing boundaries)</li>
+<li>Calculations/formula (no formulas in tests, use well known constants; ex. speed of light, water boiling temperature, …)</li>
+<li>Frequent changes to “Given”</li>
+</ul>
+</section>
+<section id="test-doubles" class="level2">
+<h2 class="anchored" data-anchor-id="test-doubles">Test Doubles</h2>
+<ul>
+<li>Fake: a substitute dependency that has real (but not production-ready) behavior</li>
+<li>Stub: a very simple replacement object that returns predefined values</li>
+<li>Mock: a test double that is generated by a mocking framework, used in a test, and then discarded once the test is done.</li>
+<li>Spy: a test double that records each method call made to it and parameteres passed to those methods (useful for interaction-based test scenarios)</li>
+<li>Nullable: is a stub that exists within production code, but is accessed only by tests (A Nullable is a class with the ability to “turn off” its interaction with external systems. – James Shore)</li>
+</ul>
+</section>
+<section id="testing-legacy-code" class="level2">
+<h2 class="anchored" data-anchor-id="testing-legacy-code">Testing Legacy Code</h2>
+<blockquote class="blockquote">
+<p>Legacy code is code you are afraid to change – James Shore</p>
+</blockquote>
+<p>Adding new features to the legacy code requires refactoring which needs a good testing safety net, but untested code usually resists testing. To make it more testable we need to refactor it first. Solution? <em>Characterization testing</em> (capture and preservation of existing behaviors).</p>
+<p>Don’t cover all your legacy code with characterization tests at once, cover just the code that is about to change.</p>
+<p>Characterization testing recipe:</p>
+<ol type="1">
+<li>Ask 3 questions: 1.1 What does this class or method do? Write a brief description in a new to-do file for all behaviors (all code paths, ifs, loops, throws) assuming everything exists for a good reason. 1.2 What is preventing you from easily writing a test for those behaviors? note bad names, absence of meaningful return values, dependencies. 1.3 What can be done about the challenges listed under Question 2? write down any ideas that might make testing easier</li>
+<li>Start writing a test: Call a costructor and a method with some test data. Add an assertion.</li>
+<li>Run the test and learn from failure.</li>
+<li>Update the test with learnings from step 3.</li>
+<li>Repeat 3 &amp; 4 until the test passes.</li>
+<li>Goto step 2 for the next behavior. Continue until all code paths are covered.</li>
+</ol>
+<p>Keep a copy of “Working effectively with legacy code” handy. Make sure your test code does not exercise real production code. Consider disconnecting the network.</p>
+<p>Prefer using unit-testing frameworks for writing characterization tests.</p>
+<p>Renaming and Extract method, Move method are the most likely refactorings used during characterization testing. If your IDE can perform such refactorings for you, they are likely to be safe.</p>
+<p>What would it mean for software to be “antifragile”? If a Black Swan user story is properly implemented, the code will become even more flexible and potentially able to handle future requests more easily. Strengthening effect on the team.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script data-goatcounter="https://vanzaj.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/sansans\.net");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="../../assets/cc-by-nc-sa.png" alt="CC BY-NC-SA" style="height: 31px;"></a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
