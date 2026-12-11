@@ -1,0 +1,98 @@
+---
+title: Names and sequence of tests for well known katas
+date: 2026-12-11
+---
+
+# FizzBuzz
+  - returns 1 as string '1'
+  - returns 2 as string '2'
+  - returns 3 as string 'Fizz'
+  - returns 6 as string 'Fizz'
+  - returns 5 as string 'Buzz'
+  - returns 10 as string 'Buzz'
+  - returns 4 as string '4'
+  - returns 15 as string 'FizzBuzz'
+
+
+# String Calculator
+  - returns 0 for an empty string
+  - returns the number itself for a single number: '1' -> 1
+  - returns the number itself for a single number: '2' -> 2
+  - returns the sum of comma-separated input: '1,2' -> 3
+  - returns the sum of comma-separated input: '2,3' -> 5
+  - returns the sum of comma-separated input: '1,2,3' -> 6
+  - accepts newlines as separators, alongside commas
+  - supports a custom delimiter declared in a '//<delim>\n' header
+  - rejects negative input, listing all of them in the error
+  - ignores numbers bigger than 1000: '2,1001' -> 2
+  - ignores numbers bigger than 1000: '2,1000' -> 1002
+
+
+# Roman Numerals
+  - repeats I for small numbers: 1 -> I
+  - repeats I for small numbers: 2 -> II
+  - repeats I for small numbers: 3 -> III
+  - converts 5 to V
+  - appends I after V: 6 -> VI
+  - appends I after V: 7 -> VII
+  - appends I after V: 8 -> VIII
+  - converts 10 to X
+  - combines symbols from largest to smallest: 15 -> XV
+  - combines symbols from largest to smallest: 20 -> XX
+  - combines symbols from largest to smallest: 28 -> XXVIII
+  - writes I before V or X to subtract one: 4 -> IV
+  - writes I before V or X to subtract one: 9 -> IX
+  - writes I before V or X to subtract one: 14 -> XIV
+  - writes I before V or X to subtract one: 19 -> XIX
+  - uses L, C, with the same subtractive rule: 40 -> XL
+  - uses L, C, with the same subtractive rule: 50 -> L
+  - uses L, C, with the same subtractive rule: 90 -> XC
+  - uses L, C, with the same subtractive rule: 100 -> C
+
+
+# Word wrap
+  - returns an empty string unchanged
+  - leaves text that fits within the width unchanged
+  - breaks at the space when two words exceed the width
+  - keeps words on the same line while they fit
+  - splits a word longer than the width
+
+
+# Shapes
+  - the area of a square is its side squared
+  - the area of a circle is pi times its radius squared
+  - the area of a rectangle is its width times its height
+
+
+# Parse User
+  - returns the user described by valid JSON: {"name": "Ada", "age": 36}
+  - returns the user described by valid JSON: {"name": "Alan", "age": 41}
+  - rejects JSON that is not an object: 42
+  - rejects JSON that is not an object: null
+  - rejects a user whose name is missing or not a string: {"age": 36}
+  - rejects a user whose name is missing or not a string: {"name": 42, "age": 36}
+  - rejects a user whose age is missing or not a number: {"name": "Ada"}
+  - rejects a user whose age is missing or not a number: {"name": "Ada", "age": "36"}
+  - ignores fields that are not part of a user
+  - rejects malformed JSON
+
+
+# Bank account
+  - a new account has a balance of zero
+  - each deposit increases the balance
+  - a withdrawal decreases the balance
+  - the balance cannot be changed from outside
+  - rejects a withdrawal larger than the balance
+  - allows withdrawing the whole balance
+  - rejects a deposit that is not positive: 0
+  - rejects a deposit that is not positive: -50
+  - rejects a withdrawal that is not positive: 0
+  - rejects a withdrawal that is not positive: -50
+  - rejects an amount that is not a whole number of cents
+  - a new account has no transactions
+  - a deposit is recorded as a transaction
+  - a withdrawal is recorded after earlier transactions
+  - transactions cannot be added from outside
+  - a recorded transaction cannot be changed from outside
+  - each transaction records the date it happened
+
