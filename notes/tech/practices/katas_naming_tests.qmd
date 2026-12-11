@@ -1,6 +1,7 @@
 ---
 title: Names and sequence of tests for well known katas
 date: 2026-12-11
+categories: [TDD]
 ---
 
 # FizzBuzz

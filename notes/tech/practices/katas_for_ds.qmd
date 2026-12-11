@@ -1,6 +1,7 @@
 ---
 title: TDD katas for Data Scientists
 date: 2025-11-04
+categories: [TDD]
 ---
 
 Whenever I talk about TDD to data science and data engineering folks, they say that either TDD is not working for algorithmic work, or "I've tried FizzBuzz [^1] and it is not fun". I can understand. Most katas from places like [kata-log](https://kata-log.rocks/) are more oriented towards traditional software developers with CS background.
