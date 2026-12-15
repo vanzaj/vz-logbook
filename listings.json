@@ -17,24 +17,34 @@
     ]
   },
   {
-    "listing": "/notes/books/index.html",
+    "listing": "/notes/reading/index.html",
     "items": [
-      "/notes/books/weinberg-becoming-a-technical-leader.html",
-      "/notes/books/feathers-legacy-code_2004.html",
-      "/notes/books/hamel-the-future-of-management_2007.html",
-      "/notes/books/singh_trick-or-treatment_2008.html",
-      "/notes/books/freeman-goos_2009.html",
-      "/notes/books/paulos_innumeracy_2011.html",
-      "/notes/books/moore-crossing-the-chasm_2011.html",
-      "/notes/books/tan-meng-search-inside-yourself_2012.html",
-      "/notes/books/de_botton-how-to-think-more-about-sex_2012.html",
-      "/notes/books/walker-why-we-sleep_2017.html",
-      "/notes/books/coyle-the-culture-code_2018.html",
-      "/notes/books/metz-99bottles.html",
-      "/notes/books/yunkaporta_sand-talk_2019.html",
-      "/notes/books/schneier-a-hackers-mind_2023.html",
-      "/notes/books/myers_essential-tdd.html",
-      "/notes/books/mallaby_the-infinity-machine_2026.html"
+      "/notes/reading/weinberg-becoming-a-technical-leader.html",
+      "/notes/reading/semler_managing-without-managers.html",
+      "/notes/reading/feathers-legacy-code_2004.html",
+      "/notes/reading/hamel-the-future-of-management_2007.html",
+      "/notes/reading/singh_trick-or-treatment_2008.html",
+      "/notes/reading/freeman-goos_2009.html",
+      "/notes/reading/paulos_innumeracy_2011.html",
+      "/notes/reading/moore-crossing-the-chasm_2011.html",
+      "/notes/reading/tan-meng-search-inside-yourself_2012.html",
+      "/notes/reading/de_botton-how-to-think-more-about-sex_2012.html",
+      "/notes/reading/walker-why-we-sleep_2017.html",
+      "/notes/reading/coyle-the-culture-code_2018.html",
+      "/notes/reading/metz-99bottles.html",
+      "/notes/reading/yunkaporta_sand-talk_2019.html",
+      "/notes/reading/schneier-a-hackers-mind_2023.html",
+      "/notes/reading/myers_essential-tdd.html",
+      "/notes/reading/mallaby_the-infinity-machine_2026.html"
+    ]
+  },
+  {
+    "listing": "/notes/edu/index.html",
+    "items": [
+      "/notes/edu/med-edu-sg.html",
+      "/notes/edu/effective-learning-kaufman.html",
+      "/notes/edu/cognitive-load.html",
+      "/notes/edu/programming-scientists.html"
     ]
   },
   {
@@ -48,15 +58,6 @@
       "/notes/bots/pair_programmers.html",
       "/notes/bots/wd-40.html",
       "/notes/bots/top_toxic_performers.html"
-    ]
-  },
-  {
-    "listing": "/notes/edu/index.html",
-    "items": [
-      "/notes/edu/med-edu-sg.html",
-      "/notes/edu/effective-learning-kaufman.html",
-      "/notes/edu/cognitive-load.html",
-      "/notes/edu/programming-scientists.html"
     ]
   },
   {
