@@ -1,0 +1,10 @@
+---
+title: Reading notes
+listing:
+  type: table
+  sort: "date asc"
+date-format: YYYY
+---
+
+This is a collection of my reading notes. I also record my books reading history at [librarything](https://www.librarything.com/catalog/vanzaj/yourlibrary).
+

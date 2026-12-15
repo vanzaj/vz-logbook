@@ -29,14 +29,14 @@ website:
         href: talks/
       - text: NOTES
         menu:
-          - text: Books
-            href: notes/books/
           - text: Bots
             href: notes/bots/
           - text: Education
             href: notes/edu/
           - text: Published
             href: notes/pub/
+          - text: Reading
+            href: notes/reading/
           - text: Tech
             href: notes/tech/
       - icon: github

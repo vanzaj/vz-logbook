@@ -1,0 +1,44 @@
+---
+title: Managing Without Managers
+author: Ricardo Semler
+date: 1989-09-30
+categories: [leadership, org design]
+---
+
+[Original article](https://hbr.org/1989/09/managing-without-managers).
+
+
+## Intro
+
+> In Brazil, where paternalism and family business fiefdom still florish, I am president of a manufacturing company that treats its 800 employees like responsible adults. Most of them -- including factory workers -- set their own working hours. All have access to the company books. The vast majority vote on many important corporate decisions. Everyone gets paid by the month, regardless of job description, and more than 150 of our management people set their own salaries and bonuses.
+
+1988, 10% profit margin, \$37M sales volume, despite bad economic situation. Named best company in Brazil to work for.  Job advertisment through word-of-mouth (300 applicats/job).
+
+Company history. Bad 80's in Brazil.
+
+> How did we do it and survive?
+>
+> Hard work, of course. And good luck -- fundamental to all business success. But most important, I think, were the drastic changes we made in our concept of management.
+
+
+3 fundamental values: democracy, profit sharing, information
+
+
+## Rarticipatory Hot Air
+
+Workers who control their working conditions are going to be happier...
+
+...implementing employee involvement is so complex... that it is easier to talk about than to do.
+
+Obstacles: size, hierarchy, lack of motivation, ignorance.
+
+...people feel tiny, nameless, and incapable of exerting influence on the way work is done or on final profit made. Managers, jealous of their power, refuse to let subordinates make any decisions for themselves.
+
+human beings weren't designed to work in big groups.
+
+At Semco, the most effective production unit consists of about 150 people. Larger groups have larger operational overhead: paperwork, inventories, quality control. 
+
+...too many managers in too many layers holding too many meetings... 
+
+Example of breaking up 300 person unit into 3.
+
